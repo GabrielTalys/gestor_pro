@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Dashboard</h1>
+
+<div class="row">
+  <div class="col-md-4">
+    <div class="card text-bg-primary mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Total de Produtos</h5>
+        <p class="card-text display-6">{{ total_produtos }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3>Produtos com Estoque Baixo</h3>
+<table class="table table-bordered">
+  <thead>
+    <tr><th>Produto</th><th>Quantidade</th></tr>
+  </thead>
+  <tbody>
+    {% for p in produtos_baixo %}
+      <tr><td>{{ p.nome }}</td><td>{{ p.quantidade }}</td></tr>
+    {% empty %}
+      <tr><td colspan="2">Nenhum produto com estoque baixo</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h3>Últimas Entradas</h3>
+<ul class="list-group mb-3">
+{% for e in ultimas_entradas %}
+  <li class="list-group-item">{{ e.produto.nome }} - {{ e.quantidade }} ({{ e.data|date:"d/m/Y H:i" }})</li>
+{% empty %}
+  <li class="list-group-item">Sem entradas recentes.</li>
+{% endfor %}
+</ul>
+
+<h3>Últimas Saídas</h3>
+<ul class="list-group">
+{% for s in ultimas_saidas %}
+  <li class="list-group-item">{{ s.produto.nome }} - {{ s.quantidade }} ({{ s.data|date:"d/m/Y H:i" }})</li>
+{% empty %}
+  <li class="list-group-item">Sem saídas recentes.</li>
+{% endfor %}
+</ul>
+{% endblock %}
